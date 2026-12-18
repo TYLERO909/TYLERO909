@@ -6,7 +6,7 @@ Trading infrastructure, on chain intelligence and risk measurement. Built and ru
 
 Source is private; this page describes what each system does and how it is built.
 
-Site: [sevenoflondon.xyz](https://sevenoflondon.xyz) · Portfolio: [tylero909.github.io](https://tylero909.github.io)
+Site: [sevenoflondon.xyz](https://sevenoflondon.xyz) · Portfolio: [lordmundy.github.io](https://lordmundy.github.io)
 
 ---
 
