@@ -1,59 +1,87 @@
-# SEVEN OF LONDON
+<div align="center">
 
-Trading infrastructure, on chain intelligence and risk measurement. Built and run by one desk.
+# LORD MUNDY
 
-**42,983 lines of code · 278 code files · 33 test files**
+**Software Engineer · Trading Systems · Real Time Data Infrastructure**
 
-Source is private; this page describes what each system does and how it is built.
+Founder and lead engineer at SEVEN OF LONDON. I design, build and operate production systems for market data, blockchain analytics and quantitative risk measurement.
 
-Site: [sevenoflondon.xyz](https://sevenoflondon.xyz) · Portfolio: [lordmundy.github.io](https://lordmundy.github.io)
+[Portfolio](https://lordmundy.github.io) · [SEVEN OF LONDON](https://sevenoflondon.xyz)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-1c1c1c?style=flat-square&logo=javascript&logoColor=00e5ff)
+![Node.js](https://img.shields.io/badge/Node.js-1c1c1c?style=flat-square&logo=nodedotjs&logoColor=00e5ff)
+![WebSockets](https://img.shields.io/badge/WebSockets-1c1c1c?style=flat-square&logo=socketdotio&logoColor=00e5ff)
+![Linux](https://img.shields.io/badge/Linux-1c1c1c?style=flat-square&logo=linux&logoColor=00e5ff)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-1c1c1c?style=flat-square&logo=googlecloud&logoColor=00e5ff)
+![Telegram Bot API](https://img.shields.io/badge/Telegram_Bot_API-1c1c1c?style=flat-square&logo=telegram&logoColor=00e5ff)
+![Claude and MCP](https://img.shields.io/badge/Claude_%2F_MCP-1c1c1c?style=flat-square&logo=anthropic&logoColor=00e5ff)
+
+</div>
 
 ---
 
-## Live infrastructure
+### At a glance
 
-### On chain flow intelligence (live)
-Real time monitoring of large holder and institutional wallet activity across four blockchains, classified and delivered as alerts within seconds.
-- Streaming chain connections with multi provider failover
+| 42,983 | 278 | 33 | 9 |
+|:---:|:---:|:---:|:---:|
+| lines of production code | source files | test suites | systems in production or daily use |
+
+Source code is proprietary. The projects below describe the engineering; architecture walkthroughs are available on request.
+
+---
+
+### Featured projects
+
+#### On Chain Flow Intelligence &nbsp;`Node.js` `WebSockets` `Telegram Bot API` `systemd`
+Real time monitoring service that tracks large holder and institutional wallet activity across four blockchains, classifies each movement and delivers alerts within seconds.
+- Streaming connections to four chains with automatic multi provider failover
 - Proprietary wallet registries with confidence scoring
-- Rolling flow feed consumed by the desk's other systems
-- 8,740 lines, 12 test files, heartbeat watchdog
+- Publishes a rolling data feed consumed by the other services
+- 8,740 lines, 12 test suites, heartbeat watchdog, running continuously
 
-### Market structure engine
-The desk's proprietary discretionary method, codified into a written specification and a zero dependency engine that reads any market the same way, every time.
-- 724 line internal specification with traceable rule references
-- 53 engine tests, 6,322 lines
+#### Market Structure Engine &nbsp;`JavaScript` `Zero dependency` `CLI`
+A proprietary analysis method translated from written rules into a deterministic, dependency free engine that produces the same read on any market every time.
+- 724 line formal specification with traceable rule references
+- 53 unit tests, 6,322 lines, command line scanner for batch analysis
 
-### Automated market reads (live)
-Scheduled structure reports for the major crypto assets, combining the engine's read with on chain flow, plus event alerts when key conditions change.
-- Matched the desk's manual analysis exactly on first run
-- Restart safe state, 11 tests pinned on real exchange data
+#### Automated Market Reports &nbsp;`Node.js` `Scheduling` `State persistence`
+Scheduled service that combines the analysis engine with live chain data into structured reports, plus event driven alerts when conditions change.
+- Output matched manual expert analysis exactly on first production run
+- Restart safe state, 11 regression tests pinned to real market data
 
-### Order flow terminal
-A live order flow display integrated into the desk's charting platform, with programmatic chart access for AI assisted analysis.
-- Multi venue order book and trade aggregation
-- Real time positioning and liquidity data
-- Automated alerts confirmed by order flow
+#### Order Flow Terminal &nbsp;`Node.js` `WebSockets` `Chrome DevTools Protocol` `MCP`
+Low latency order flow visualisation rendered inside a desktop charting platform, plus an MCP server that gives an AI assistant programmatic read and control of the chart.
+- Aggregates order books and trades from multiple venues in real time
+- Event alerts confirmed against live order flow
 
-### HOLLOW ORDER FLOW: member service (live)
-The order flow terminal delivered to members as a subscription service, gated by individual access codes, so one release reaches every member at once. Members keep their own settings; a support tool diagnoses and fixes a member's view end to end.
+#### HOLLOW ORDER FLOW &nbsp;`Node.js` `Relay server` `Access control`
+The order flow terminal delivered to subscribers through a relay server with per user access codes, so a single release reaches every member instantly.
+- Per member settings and themes
+- Built in diagnostics tool that traces and repairs a member's connection end to end
 
-### Operations
-Managed services with locked down permissions and no inbound ports, an external watchdog that catches a process alive but stalled, and alerts on failure and recovery. Every deploy is backed up first.
+#### Evidence Ledger &nbsp;`Statistics` `Data pipeline`
+Measurement system that records every signal as an event, scores it against subsequent market movement and tests it against a statistical baseline after costs with multiple testing control. Nothing reaches execution without passing it.
 
----
+#### Risk Gated Strategy Engine &nbsp;`Node.js` `Backtesting`
+Around the clock strategy monitor with grading, shadow ledger, backtester and performance tracking. Every model is evaluated net of fees and stays disabled until it clears that bar.
 
-## Risk and measurement
-
-### Evidence Ledger
-Every alert and every call is recorded and scored against what the market did afterwards, then tested against a statistical baseline after costs. It measures; it never trades. No signal goes to execution without passing it.
-
-### Risk gated strategy engine (paper)
-Around the clock strategy monitoring with grading, shadow ledger, backtester and performance tracking. Every model is reported net of fees; none is cleared to trade until it passes that bar.
-
-### Market data recorder
-Minute level derivatives market data captured into append only files for research.
+#### Market Data Recorder &nbsp;`Node.js` `REST APIs` `Append only storage`
+Collector that captures minute level derivatives market data into append only files for research and reproducible backtests.
 
 ---
 
-**Stack:** Node.js · systemd · launchd · cloud VM · Telegram Bot API · exchange and blockchain data APIs · MCP · Claude Code
+### Engineering practices
+
+- **Reliability:** systemd services with restricted permissions, no inbound ports, external watchdogs that detect stalled processes, alerting on failure and recovery
+- **Testing:** unit and regression suites pinned to real recorded data
+- **Minimal dependencies:** core engines written without third party packages
+- **Reproducibility:** append only data capture and versioned specifications
+- **Release safety:** every deployment backed up before rollout
+
+---
+
+<div align="center">
+
+[lordmundy.github.io](https://lordmundy.github.io) · [sevenoflondon.xyz](https://sevenoflondon.xyz)
+
+</div>
